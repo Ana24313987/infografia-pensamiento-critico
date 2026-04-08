@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 5 — Pensamiento Crítico | Infografía Interactiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           RESET Y BASE — Mobile First
+           ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f9ff;
+            background-image:
+                radial-gradient(ellipse at 20% 0%, rgba(45, 106, 159, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(72, 201, 176, 0.04) 0%, transparent 60%);
+            color: #2c3e50;
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================================
+           CONTENEDOR PRINCIPAL
+           ============================================================ */
+        .infographic {
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            flex: 1;
+        }
+
+        /* ============================================================
+           CABECERA DE LA INFOGRAFÍA
+           ============================================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(45, 106, 159, 0.08);
+        }
+
+        .header-label {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #2D6A9F;
+            background: rgba(45, 106, 159, 0.07);
+            padding: 0.4rem 1.1rem;
+            border-radius: 100px;
+            margin-bottom: 1.1rem;
+        }
+
+        .header h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.65rem;
+        }
+
+        .header h1 span {
+            background: linear-gradient(135deg, #2D6A9F 0%, #48C9B0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: #7a8ba3;
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           LISTA DE ÍTEMS — Estructura semántica
+           ============================================================ */
+        .item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .item-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.15rem;
+            background: #F0F7FF;
+            border-radius: 18px;
+            padding: 1.2rem;
+            transition: all 0.4s ease-in-out;
+            border: 1.5px solid transparent;
+            cursor: default;
+        }
+
+        .item-list li:hover {
+            border-color: rgba(72, 201, 176, 0.3);
+            box-shadow:
+                0 8px 30px rgba(45, 106, 159, 0.07),
+                0 2px 8px rgba(72, 201, 176, 0.05);
+            transform: translateY(-3px);
+            background: #f5faff;
+        }
+
+        /* ============================================================
+           EFECTO #18 — SEMICÍRCULOS DEL ÍCONO
+           ============================================================
+           
+           CÓMO FUNCIONA:
+           El contenedor (.icon-container) tiene border-radius: 50% y
+           overflow: hidden, creando un clip circular.
+           
+           ::before → Círculo completo (border-radius: 50%) desplazado
+                      hacia arriba (top: -50%). Solo su mitad inferior
+                      es visible dentro del clip → semicírculo superior.
+           
+           ::after  → Círculo completo (border-radius: 50%) desplazado
+                      hacia abajo (bottom: -50%). Solo su mitad superior
+                      es visible dentro del clip → semicírculo inferior.
+                      Inicialmente rotado -90° (invisible); al hover
+                      rota a 0° completando el círculo.
+
+           ┌─────────────────────────────────────────────────────┐
+           │  PARA AJUSTAR LA VELOCIDAD DE ROTACIÓN:             │
+           │                                                     │
+           │  Busca la regla:                                    │
+           │    .icon-container::after { ... transition: ... }   │
+           │                                                     │
+           │  Cambia el valor 0.4s:                              │
+           │    • 0.2s → rotación rápida                         │
+           │    • 0.4s → velocidad por defecto                   │
+           │    • 0.8s → rotación lenta y elegante               │
+           │    • 1.2s → muy lenta, tipo "reveal" cinematográfico│
+           └─────────────────────────────────────────────────────┘
+           ============================================================ */
+        .icon-container {
+            position: relative;
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
+            border-radius: 50%;
+            overflow: hidden;
+            perspective: 300px;
+            flex-shrink: 0;
+        }
+
+        /* Semicírculo superior — siempre visible (color primario) */
+        .icon-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #2D6A9F;
+            top: -50%;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Semicírculo inferior — se revela al hover (color secundario) */
+        .icon-container::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #48C9B0;
+            bottom: -50%;
+            left: 0;
+            z-index: 1;
+            transform-origin: top center;
+            transform: rotateX(-90deg);
+            /* ← AQUÍ se ajusta la velocidad de rotación ↓ */
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* Rotación del semicírculo al hacer hover en el ítem */
+        .item-list li:hover .icon-container::after {
+            transform: rotateX(0deg);
+        }
+
+        /* Emoji — se sitúa por encima de los pseudoelementos */
+        .icon-emoji {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 1.35rem;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .item-list li:hover .icon-emoji {
+            transform: scale(1.1);
+        }
+
+        /* ============================================================
+           CONTENEDOR DE TEXTO
+           ============================================================ */
+        .text-container {
+            flex: 1;
+            min-width: 0;
+            padding-top: 0.1rem;
+        }
+
+        /* Número de paso sutil */
+        .step-number {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #48C9B0;
+            margin-bottom: 0.25rem;
+            opacity: 0.7;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .item-list li:hover .step-number {
+            opacity: 1;
+            color: #2D6A9F;
+        }
+
+        /* ============================================================
+           EFECTO #24 — LÍNEA ONDULADA ANIMADA BAJO EL TÍTULO
+           ============================================================
+           
+           Al hacer hover sobre el ítem, se revela una línea ondulada
+           debajo del título usando un SVG codificado en base64 como
+           background-image. La onda se desplaza horizontalmente
+           mediante la animación @keyframes wave-slide.
+
+           ┌─────────────────────────────────────────────────────┐
+           │  PARA CAMBIAR EL SVG DE LA ONDA:                    │
+           │                                                     │
+           │  1. Crea tu SVG con cualquier editor                │
+           │  2. Codifícalo en base64 en:                        │
+           │     https://www.base64encode.org/                   │
+           │  3. Reemplaza la cadena que está después de         │
+           │     "data:image/svg+xml;base64," en la regla        │
+           │     .item-title::after                              │
+           │                                                     │
+           │  IMPORTANTE: Si tu SVG mide distinto de 120×8,      │
+           │  ajusta también:                                    │
+           │    • background-size: [ancho]px [alto]px            │
+           │    • El valor final de @keyframes wave-slide        │
+           │      debe coincidir con el ancho del SVG            │
+           │                                                     │
+           │  PARA AJUSTAR LA VELOCIDAD DE LA ONDA:              │
+           │                                                     │
+           │  Busca @keyframes wave-slide y cambia:              │
+           │    animation: wave-slide 1.5s ...                   │
+           │    • 0.8s → onda rápida                             │
+           │    • 1.5s → velocidad por defecto                   │
+           │    • 3s   → onda lenta y relajada                   │
+           └─────────────────────────────────────────────────────┘
+           ============================================================ */
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.35rem;
+            padding-bottom: 10px;
+            position: relative;
+            line-height: 1.35;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .item-list li:hover .item-title {
+            color: #2D6A9F;
+        }
+
+        /* Línea ondulada — pseudoelemento ::after del título */
+        .item-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            /*
+               ↓ SVG EN BASE64 DE LA LÍNEA ONDULADA ↓
+               Reemplaza esta cadena por tu propio SVG codificado.
+               El SVG actual es una onda sinusoidal de 120×8px
+               con trazo en color #48C9B0.
+            */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgOCI+PHBhdGggZD0iTTAgNEMxMCAwIDIwIDggMzAgNEM0MCAwIDUwIDggNjAgNEM3MCAwIDgwIDggOTAgNEMxMDAgMCAxMTAgOCAxMjAgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDhDOUIwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+");
+            background-repeat: repeat-x;
+            /* background-size debe coincidir con el viewBox del SVG */
+            background-size: 120px 8px;
+            background-position: 0 0;
+            opacity: 0;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: all 0.4s ease-in-out;
+        }
+
+        /* Revelar y animar la onda al hover */
+        .item-list li:hover .item-title::after {
+            opacity: 1;
+            transform: scaleX(1);
+            /* ↓ AQUÍ se ajusta la velocidad de la onda ↓ */
+            animation: wave-slide 1.5s linear infinite;
+        }
+
+        /* Desplazamiento horizontal de la onda */
+        @keyframes wave-slide {
+            0%   { background-position: 0 0; }
+            100% { background-position: 120px 0; }
+            /* ↑ El valor final (120px) debe ser igual al ancho del SVG */
+        }
+
+        /* Descripción del ítem */
+        .item-desc {
+            font-size: 0.82rem;
+            color: #6b7f96;
+            line-height: 1.7;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .item-list li:hover .item-desc {
+            color: #4a5e74;
+        }
+
+        /* ============================================================
+           FOOTER — Fuente y crédito
+           ============================================================ */
+        .infographic-footer {
+            margin-top: 3rem;
+            padding: 1.6rem 1.4rem;
+            background: linear-gradient(135deg, #2D6A9F 0%, #1b4f7a 100%);
+            border-radius: 18px;
+            color: #ffffff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decoración sutil en el footer */
+        .infographic-footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(72, 201, 176, 0.08);
+        }
+
+        .infographic-footer::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .footer-source {
+            font-size: 0.72rem;
+            line-height: 1.7;
+            opacity: 0.9;
+            margin-bottom: 0.65rem;
+            word-break: break-word;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-divider {
+            width: 40px;
+            height: 2px;
+            background: rgba(72, 201, 176, 0.4);
+            border: none;
+            border-radius: 2px;
+            margin: 0 auto 0.65rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-designer {
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-designer span {
+            color: #48C9B0;
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           RESPONSIVE — Tablet (≥ 640px)
+           ============================================================ */
+        @media (min-width: 640px) {
+            .infographic {
+                padding: 3rem 2rem;
+            }
+
+            .header {
+                margin-bottom: 3rem;
+                padding-bottom: 2.5rem;
+            }
+
+            .header h1 {
+                font-size: 2.1rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.92rem;
+            }
+
+            .item-list {
+                gap: 1.35rem;
+            }
+
+            .item-list li {
+                padding: 1.5rem 1.5rem;
+                gap: 1.5rem;
+                border-radius: 20px;
+            }
+
+            .icon-container {
+                width: 62px;
+                height: 62px;
+                min-width: 62px;
+            }
+
+            .icon-emoji {
+                font-size: 1.55rem;
+            }
+
+            .item-title {
+                font-size: 1.05rem;
+                padding-bottom: 10px;
+            }
+
+            .item-desc {
+                font-size: 0.88rem;
+            }
+
+            .infographic-footer {
+                margin-top: 3.5rem;
+                padding: 2rem 2rem;
+                border-radius: 20px;
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE — Desktop (≥ 1024px)
+           ============================================================ */
+        @media (min-width: 1024px) {
+            .infographic {
+                padding: 4rem 2.5rem;
+            }
+
+            .header h1 {
+                font-size: 2.4rem;
+            }
+
+            .item-list {
+                gap: 1.5rem;
+            }
+
+            .item-list li {
+                padding: 1.75rem 2rem;
+                gap: 1.75rem;
+            }
+
+            .icon-container {
+                width: 68px;
+                height: 68px;
+                min-width: 68px;
+            }
+
+            .icon-emoji {
+                font-size: 1.7rem;
+            }
+
+            .item-title {
+                font-size: 1.12rem;
+            }
+
+            .item-desc {
+                font-size: 0.92rem;
+            }
+
+            .infographic-footer {
+                padding: 2.2rem 2.5rem;
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE — Pantallas grandes (≥ 1280px)
+           ============================================================ */
+        @media (min-width: 1280px) {
+            .infographic {
+                padding: 5rem 3rem;
+            }
+
+            .header h1 {
+                font-size: 2.6rem;
+            }
+
+            .item-list li {
+                padding: 2rem 2.25rem;
+                gap: 2rem;
+            }
+        }
+    </style>
+<link type="text/css" rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+    <main class="infographic">
+        <!-- ==================== CABECERA ==================== -->
+        <header class="header">
+            <span class="header-label">Investigación Educativa</span>
+            <h1>Top 5 Hallazgos Clave sobre<br><span>Pensamiento Crítico</span></h1>
+            <p class="header-subtitle">Descubrimientos principales del estudio sobre la escala CTAS en estudiantes universitarios italianos</p>
+        </header>
+
+        <!-- ==================== LISTA INTERACTIVA ==================== -->
+        <ol class="item-list">
+            <!-- Ítem 1 -->
+            <li>
+                <div class="icon-container" aria-hidden="true">
+                    <span class="icon-emoji">🧠</span>
+                </div>
+                <div class="text-container">
+                    <span class="step-number">PASO 01</span>
+                    <h3 class="item-title">¿Qué es el Pensamiento Crítico y por qué importa?</h3>
+                    <p class="item-desc">El pensamiento crítico es una habilidad cognitiva de alto nivel que permite evaluar evidencia, detectar errores de razonamiento y considerar distintas perspectivas. Es clave para el éxito académico y profesional en cualquier disciplina.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 2 -->
+            <li>
+                <div class="icon-container" aria-hidden="true">
+                    <span class="icon-emoji">📋</span>
+                </div>
+                <div class="text-container">
+                    <span class="step-number">PASO 02</span>
+                    <h3 class="item-title">Creación de la Escala CTAS para estudiantes italianos</h3>
+                    <p class="item-desc">Los investigadores desarrollaron y validaron la Critical Thinking Attitude Scale (CTAS), un instrumento de 26 ítems adaptado cultural y lingüísticamente para medir la actitud hacia el pensamiento crítico en universitarios italianos de diversas carreras.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 3 -->
+            <li>
+                <div class="icon-container" aria-hidden="true">
+                    <span class="icon-emoji">🔍</span>
+                </div>
+                <div class="text-container">
+                    <span class="step-number">PASO 03</span>
+                    <h3 class="item-title">Cuatro dimensiones del pensamiento crítico</h3>
+                    <p class="item-desc">La escala identificó 4 factores clave: Sistematicidad, Búsqueda de la Verdad y Apertura, Analiticidad e Inquisitividad. Cada dimensión captura un aspecto distinto de cómo las personas se relacionan con la información de manera reflexiva y crítica.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 4 -->
+            <li>
+                <div class="icon-container" aria-hidden="true">
+                    <span class="icon-emoji">✅</span>
+                </div>
+                <div class="text-container">
+                    <span class="step-number">PASO 04</span>
+                    <h3 class="item-title">Validez y confiabilidad comprobadas</h3>
+                    <p class="item-desc">La escala fue validada con 788 estudiantes en dos estudios y demostró excelente consistencia interna (α = 0.93), correlaciones positivas con razonamiento crítico y personalidad, y correlaciones negativas con creencias disfuncionales.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 5 -->
+            <li>
+                <div class="icon-container" aria-hidden="true">
+                    <span class="icon-emoji">🎓</span>
+                </div>
+                <div class="text-container">
+                    <span class="step-number">PASO 05</span>
+                    <h3 class="item-title">Aplicaciones educativas concretas</h3>
+                    <p class="item-desc">La CTAS puede usarse para identificar fortalezas y debilidades en estudiantes universitarios y diseñar intervenciones educativas específicas que fomenten el pensamiento reflexivo y analítico en la educación superior.</p>
+                </div>
+            </li>
+        </ol>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="infographic-footer">
+            <p class="footer-source">Fuente: Development and psychometric properties of the critical thinking attitude scale in Italian college students — DOI: 10.3389/fpsyg.2025.1599920</p>
+            <hr class="footer-divider">
+            <p class="footer-designer">Diseñado por: <span>Ana Cuadros</span></p>
+        </footer>
+    </main>
+<script type="text/javascript" src="js/script.js"></script>
+</body>
+</html>
